@@ -1,0 +1,17 @@
+[Unit]
+Description=Django Chatbot Daemon
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/SKN21_4th_1Team
+ExecStart=/home/ubuntu/SKN21_4th_1Team/venv/bin/gunicorn \
+          --access-logfile - \
+          --workers 3 \
+          -k uvicorn.workers.UvicornWorker \
+          --bind unix:/home/ubuntu/SKN21_4th_1Team/legal_chat.sock \
+          legal_chat.config.asgi:application
+
+[Install]
+WantedBy=multi-user.target
